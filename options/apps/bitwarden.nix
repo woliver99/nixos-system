@@ -14,20 +14,17 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    maple.system.flatpak = {
-      enable = true;
-      packages = [ "com.bitwarden.desktop" ];
+    maple.system = {
+      flatpak = {
+        enable = true;
+        packages = [ "com.bitwarden.desktop" ];
+      };
+      ssh.auth = true;
     };
 
     # Enable ssh agent in settings to utilise this
     environment.sessionVariables = {
       SSH_AUTH_SOCK = "$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock";
-    };
-
-    # Sign commits with agent
-    programs.git.config = {
-      gpg.format = "ssh"; # Tell Git to use SSH for signing instead of GPG
-      commit.gpgsign = true; # Turn on signing automatically for every single commit you make
     };
 
     # Forward ssh agent - TODO: Find alternative than ssh forwarding
