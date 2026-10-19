@@ -38,7 +38,7 @@ in
         Defaults env_keep += "SSH_AUTH_SOCK"
       '';
 
-      maple.system.ssh.auth = true;
+      maple.profiles.ssh.auth = true;
     })
 
     (lib.mkIf cfg.auth {

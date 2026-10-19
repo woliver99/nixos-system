@@ -14,12 +14,12 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    maple.system = {
-      flatpak = {
+    maple = {
+      system.flatpak = {
         enable = true;
         packages = [ "com.bitwarden.desktop" ];
       };
-      ssh.auth = true;
+      profiles.ssh.auth = true;
     };
 
     # Enable ssh agent in settings to utilise this
