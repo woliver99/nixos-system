@@ -32,6 +32,7 @@ in
       extraConfig = ''
         # Enable clipboard (OSC 52 Support)
         set -s set-clipboard on
+        set -g allow-passthrough on
 
         # Fix scrolling
         set -g mouse on
