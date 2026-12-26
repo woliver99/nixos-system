@@ -14,8 +14,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    boot.initrd.systemd.enable = true;
-
     # Enroll TPM for passwordless boot: sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=0+2 /dev/<data-partition>
     boot.initrd.luks.devices."enc-pv".crypttabExtraOpts = [ "tpm2-device=auto" ];
 

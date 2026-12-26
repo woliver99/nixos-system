@@ -20,10 +20,12 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    virtualisation.containers.enable = true;
-    virtualisation.containers.registries.search = [ "docker.io" ];
-
     virtualisation = {
+      containers = {
+        enable = true;
+        registries.settings.unqualified-search-registries = [ "docker.io" ];
+      };
+      oci-containers.backend = "podman";
       podman = {
         enable = true;
         dockerCompat = true; # Create a `docker` alias for podman
@@ -32,8 +34,6 @@ in
         autoPrune.enable = true;
       };
     };
-
-    virtualisation.oci-containers.backend = "podman";
 
     environment.systemPackages = with pkgs; [
       podman-compose

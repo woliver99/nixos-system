@@ -6,7 +6,7 @@
 
 let
   cfg = config.maple.system.secureboot;
-  hasLuks = config.maple.system.luks.enable or false;
+  #hasLuks = config.maple.system.luks.enable or false;
 in
 {
   options.maple.system.secureboot = {
@@ -28,13 +28,13 @@ in
       };
 
       # Allow hibernate to work if full disk encryption (LUKS) is active
-      kernelPatches = lib.optional hasLuks {
-        name = "disable-lockdown-for-hibernation";
-        patch = null;
-        structuredExtraConfig = with lib.kernel; {
-          SECURITY_LOCKDOWN_LSM = no;
-        };
-      };
+      #kernelPatches = lib.optional hasLuks {
+      #  name = "disable-lockdown-for-hibernation";
+      #  patch = null;
+      #  structuredExtraConfig = with lib.kernel; {
+      #    SECURITY_LOCKDOWN_LSM = no;
+      #  };
+      #};
     };
   };
 }

@@ -50,16 +50,7 @@ in
           gnomeExtensions.appindicator
           gnomeExtensions.gsconnect
           gnomeExtensions.color-picker
-
-          # copyous patch
-          (gnomeExtensions.copyous.overrideAttrs (old: {
-            buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.libgda5 ];
-            preInstall = ''
-              sed -i "1i import GIRepository from 'gi://GIRepository';\nGIRepository.Repository.dup_default().prepend_search_path('${pkgs.libgda5}/lib/girepository-1.0');\nGIRepository.Repository.dup_default().prepend_search_path('${pkgs.gsound}/lib/girepository-1.0');\n" lib/preferences/dependencies/dependencies.js
-              sed -i "1i import GIRepository from 'gi://GIRepository';\nGIRepository.Repository.dup_default().prepend_search_path('${pkgs.libgda5}/lib/girepository-1.0');\n" lib/database/entryTracker.js
-            '';
-          }))
-
+          gnomeExtensions.copyous
         ];
 
         # Extension to add "open in console" for alacritty

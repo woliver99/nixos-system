@@ -7,6 +7,7 @@
   # Install Oversteer for graphical configuration
   environment.systemPackages = with pkgs; [
     oversteer
+    antimicrox
   ];
 
   # Ensure the udev rules from Oversteer are applied so your user can access the wheel

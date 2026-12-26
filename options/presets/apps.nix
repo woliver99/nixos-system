@@ -30,6 +30,8 @@ in
       environment.systemPackages = with pkgs; [
         vlc # Music/Audio
         brave # Browser
+        aria2
+        qpwgraph
 
         xournalpp # PDF editor
         pdfarranger # Arrange PDFs
@@ -39,7 +41,7 @@ in
         losslesscut-bin # Trim video without rencoding
 
         # LibreOffice
-        libreoffice-still
+        #libreoffice-still
         hunspell
         hunspellDicts.en_CA
       ];
@@ -64,7 +66,7 @@ in
 
         # IDEs
         android-studio
-        jetbrains.idea
+        intellij-idea
         arduino-ide
         vscode
       ];
