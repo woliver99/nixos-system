@@ -1,11 +1,11 @@
 { config, lib, ... }:
 
 {
-  options.maplenetwork.remoteBuild = {
+  options.maple.nixos.remoteBuild = {
     enable = lib.mkEnableOption "Enable Maple Network remote builder configuration";
   };
 
-  config = lib.mkIf config.maplenetwork.remoteBuild.enable {
+  config = lib.mkIf config.maple.nixos.remoteBuild.enable {
     nix = {
       distributedBuilds = true;
 
@@ -37,6 +37,6 @@
       publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFy2gbHBEXlh04qizZc7UoHQ47GH26vjZETylhv7j1ue";
     };
 
-    maplenetwork.localCache.enable = lib.mkForce true; # Need to trust the harmonia cache key
+    maple.nixos.cache.local.enable = true; # Need to trust the harmonia cache key
   };
 }

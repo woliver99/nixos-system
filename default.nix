@@ -33,14 +33,15 @@ in
         neovim.enable = lib.mkDefault true;
         ssh.enable = lib.mkDefault true; # So I can access it remotely
       };
-    };
 
-    features = {
-      cleanup.enable = lib.mkDefault true;
-      autoUpdate.enable = lib.mkDefault true;
+      nixos = {
+        maintenance = {
+          cleanup.enable = lib.mkDefault true;
+          autoUpdate.enable = lib.mkDefault true;
+        };
+        cache.local.enable = lib.mkDefault true;
+      };
     };
-
-    maplenetwork.localCache.enable = lib.mkDefault true;
 
     time.timeZone = lib.mkDefault "America/Toronto"; # Time zone
     i18n.defaultLocale = lib.mkDefault "en_CA.UTF-8"; # Internationalisation properties
@@ -86,6 +87,7 @@ in
       wget
       python313
       htop
+      pciutils
     ];
   };
 }

@@ -3,11 +3,11 @@
 with lib;
 
 let
-  cfgCleanup = config.features.cleanup;
-  cfgAutoUpdate = config.features.autoUpdate;
+  cfgCleanup = config.maple.nixos.maintenance.cleanup;
+  cfgAutoUpdate = config.maple.nixos.maintenance.autoUpdate;
 in
 {
-  options.features = {
+  options.maple.nixos.maintenance = {
     cleanup = {
       enable = mkEnableOption "automated garbage collection and store optimization";
     };

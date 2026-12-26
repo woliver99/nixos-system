@@ -32,7 +32,6 @@ in
         brave # Browser
         aria2
         qpwgraph
-        pciutils
 
         xournalpp # PDF editor
         pdfarranger # Arrange PDFs

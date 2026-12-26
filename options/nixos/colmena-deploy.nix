@@ -6,15 +6,15 @@
 }:
 
 let
-  cfg = config.maplenetwork.colmenaDeploy;
+  cfg = config.maple.nixos.colmenaDeploy;
 in
 {
-  options.maplenetwork.colmenaDeploy = {
-    enable = lib.mkEnableOption "the hardened colmena deployment user and sudo rules";
+  options.maple.nixos.colmenaDeploy = {
+    enable = lib.mkEnableOption "the colmena deployment user and sudo rules";
   };
 
   config = lib.mkIf cfg.enable {
-    features.autoUpdate.enable = false;
+    maple.nixos.maintenance.autoUpdate.enable = false;
 
     users.groups.colmena-deploy = { };
 

@@ -1,13 +1,13 @@
 { config, lib, ... }:
 
 let
-  cfgLocal = config.maplenetwork.localCache;
-  cfgCuda = config.features.cudaCache;
+  cfgLocal = config.maple.nixos.cache.local;
+  cfgCuda = config.maple.nixos.cache.cuda;
 in
 {
   options = {
-    maplenetwork.localCache.enable = lib.mkEnableOption "Maple Network local binary cache";
-    features.cudaCache.enable = lib.mkEnableOption "Community CUDA binary cache profile";
+    maple.nixos.cache.local.enable = lib.mkEnableOption "Maple Network local binary cache";
+    maple.nixos.cache.cuda.enable = lib.mkEnableOption "Community CUDA binary cache profile";
   };
 
   config = lib.mkMerge [
