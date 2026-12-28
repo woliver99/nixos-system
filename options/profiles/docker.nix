@@ -14,6 +14,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    maple.profiles.podman.enable = false;
+
     # 1. Enable the Docker background daemon
     virtualisation.docker.enable = true;
 
@@ -24,8 +26,5 @@ in
     environment.systemPackages = with pkgs; [
       docker-compose
     ];
-
-    # 4. Grant your user access to the Docker daemon without needing 'sudo'
-    users.users.woliver99.extraGroups = [ "docker" ];
   };
 }

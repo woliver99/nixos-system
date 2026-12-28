@@ -6,10 +6,10 @@
 }:
 
 let
-  cfg = config.features.podman;
+  cfg = config.maple.profiles.podman;
 in
 {
-  options.features.podman = {
+  options.maple.profiles.podman = {
     enable = lib.mkEnableOption "Podman container engine";
 
     socket = lib.mkOption {

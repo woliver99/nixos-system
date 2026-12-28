@@ -8,6 +8,15 @@
     )
 
     (lib.mkRenamedOptionModule
+      [ "features" "podman" "enable" ]
+      [ "maple" "profiles" "podman" "enable" ]
+    )
+    (lib.mkRenamedOptionModule
+      [ "features" "podman" "socket" ]
+      [ "maple" "profiles" "podman" "socket" ]
+    )
+
+    (lib.mkRenamedOptionModule
       [ "maplenetwork" "localCache" "enable" ]
       [ "maple" "nixos" "cache" "local" "enable" ]
     )

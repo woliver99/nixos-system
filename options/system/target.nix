@@ -20,12 +20,15 @@ in
 
   config = lib.mkMerge [
     (lib.mkIf (cfg == "headless") {
-      maple.profiles.ssh.enable = lib.mkDefault true;
-      maplenetwork.colmenaDeploy.enable = lib.mkDefault true;
-
-      features.podman = {
-        enable = lib.mkDefault true;
-        socket = lib.mkDefault true;
+      maple = {
+        profiles = {
+          ssh.enable = lib.mkDefault true;
+          podman = {
+            enable = lib.mkDefault true;
+            socket = lib.mkDefault true;
+          };
+        };
+        nixos.colmenaDeploy.enable = lib.mkDefault true;
       };
     })
     (lib.mkIf (cfg == "graphical") {
