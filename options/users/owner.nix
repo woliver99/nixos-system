@@ -8,6 +8,9 @@
   };
 
   config = lib.mkIf (config.maple.users.owner != null) {
-    maple.users.admins.owner.description = config.maple.users.owner;
+    maple.users.accounts.owner = {
+      displayName = config.maple.users.owner;
+      role = "admin";
+    };
   };
 }

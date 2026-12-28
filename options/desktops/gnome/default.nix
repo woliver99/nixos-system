@@ -132,6 +132,8 @@ in
         };
       }
 
+      (import ./templates.nix { inherit config lib pkgs; })
+
       # Remote Desktop
       (lib.mkIf cfg.remoteDesktop {
         # Enable the GNOME RDP components

@@ -9,6 +9,9 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    maple.users.admins.wselena99.displayName = "Selena Wuthrich-Giroux";
+    maple.users.accounts.wselena99 = {
+      displayName = "Selena Wuthrich-Giroux";
+      role = "admin";
+    };
   };
 }

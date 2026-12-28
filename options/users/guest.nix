@@ -8,7 +8,10 @@
   };
 
   config = lib.mkIf (config.maple.users.guest != null) {
-    maple.users.guests.guest.description = config.maple.users.guest;
+    maple.users.accounts.guest = {
+      displayName = config.maple.users.guest;
+      role = "user";
+    };
     users.users.guest.password = "";
   };
 }

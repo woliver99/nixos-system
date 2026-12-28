@@ -14,9 +14,10 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    maple.users.admins.woliver99 = {
+    maple.users.accounts.woliver99 = {
       displayName = "Oliver Wuthrich-Giroux";
       hidden = lib.mkDefault cfg.hidden;
+      role = "admin";
     };
 
     users.users.woliver99 = {
