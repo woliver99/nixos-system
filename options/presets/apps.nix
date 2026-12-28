@@ -40,10 +40,26 @@ in
         switcheroo # Image conversion
         losslesscut-bin # Trim video without rencoding
 
-        # LibreOffice
-        #libreoffice-still
         hunspell
         hunspellDicts.en_CA
+      ];
+
+      # OnlyOffice
+      programs.onlyoffice.enable = true;
+
+      nixpkgs.config.allowUnfreePredicate =
+        pkg:
+        builtins.elem (lib.getName pkg) [
+          "corefonts"
+          "vista-fonts"
+        ];
+
+      fonts.packages = with pkgs; [
+        liberation_ttf
+        carlito
+        caladea
+        corefonts
+        vista-fonts
       ];
     })
 
